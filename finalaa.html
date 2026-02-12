@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Be My Valentine 💖</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <style>
+        body {
+            margin: 0;
+            font-family: 'Segoe UI', sans-serif;
+            text-align: center;
+            background: linear-gradient(135deg, #ff4e8a, #ff9ecf);
+            color: white;
+            overflow: hidden;
+        }
+
+        h1 {
+            margin-top: 70px;
+            font-size: 28px;
+            padding: 0 15px;
+        }
+
+        input {
+            padding: 10px;
+            font-size: 16px;
+            border-radius: 20px;
+            border: none;
+            outline: none;
+            width: 70%;
+            max-width: 250px;
+            text-align: center;
+        }
+
+        button {
+            padding: 10px 20px;
+            font-size: 16px;
+            border-radius: 20px;
+            border: none;
+            background: #ff0066;
+            color: white;
+            cursor: pointer;
+            margin-top: 15px;
+        }
+
+        .btn {
+            position: absolute;
+            padding: 12px 25px;
+            font-size: 16px;
+            border-radius: 30px;
+        }
+
+        #yesBtn {
+            background: #ff0066;
+            left: 30%;
+            top: 60%;
+        }
+
+        #noBtn {
+            background: #333;
+            left: 55%;
+            top: 60%;
+            pointer-events: none;
+        }
+
+        .linkBox {
+            margin-top: 20px;
+            font-size: 14px;
+            word-wrap: break-word;
+        }
+    </style>
+</head>
+<body>
+
+<div id="main"></div>
+
+<script>
+    const params = new URLSearchParams(window.location.search);
+    const name = params.get("name");
+
+    if (name) {
+        showProposal(name);
+    } else {
+        showNameInput();
+    }
+
+    function showNameInput() {
+        document.getElementById("main").innerHTML = `
+            <h1>Enter Your Valentine Name 💌</h1>
+            <input type="text" id="nameInput" placeholder="Type name here">
+            <br>
+            <button onclick="generateLink()">Generate Link 💖</button>
+            <div class="linkBox" id="linkOutput"></div>
+        `;
+    }
+
+    function generateLink() {
+        const name = document.getElementById("nameInput").value.trim();
+
+        if (name === "") {
+            alert("Please enter a valentine name 💕");
+            return;
+        }
+
+        const link = window.location.origin + window.location.pathname + "?name=" + encodeURIComponent(name);
+
+        document.getElementById("linkOutput").innerHTML = `
+            <p>Share this link with your Valentine 💕</p>
+            <input value="${link}" readonly style="width:90%;padding:8px;border-radius:10px;border:none;">
+        `;
+    }
+
+    function showProposal(name) {
+        document.getElementById("main").innerHTML = `
+            <h1>Will You Be My Valentine,<br>${name}? 💕</h1>
+            <button id="yesBtn" class="btn" onclick="yesClicked()">YES 💖</button>
+            <button id="noBtn" class="btn">NO 😢</button>
+        `;
+
+        moveNoButton();
+    }
+
+    function yesClicked() {
+        document.getElementById("main").innerHTML = `
+            <h1 style="margin-top:150px;">
+            YAYYYY 💖<br> i knew you would say YES! 😍<br><br>
+            I Love You my LOVE 😍
+            
+            </h1>
+        `;
+    }
+
+    function moveNoButton() {
+        const noBtn = document.getElementById("noBtn");
+
+        setInterval(() => {
+            let maxX = window.innerWidth - 100;
+            let maxY = window.innerHeight - 60;
+
+            let x = Math.random() * maxX;
+            let y = Math.random() * maxY;
+
+            noBtn.style.left = x + "px";
+            noBtn.style.top = y + "px";
+        }, 800);
+    }
+</script>
+
+</body>
+</html>
